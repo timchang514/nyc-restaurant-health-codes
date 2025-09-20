@@ -1,0 +1,42 @@
+{
+  "manifest_version": 2,
+  "name": "NYC Restaurant Health Grades",
+  "description": "An extension that provides information about NYC restaurant health grades directly in Google Maps",
+  "version": "0.1",
+  "icons": {
+    "64": "icons/icon.png"
+  },
+  "permissions": [
+    "https://data.cityofnewyork.us/"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.google.com/maps/*"
+      ],
+      "js": [
+        "lib/jquery-3.7.1.min.js",
+        "content_script.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_action": {
+    "default_icon": {
+      "64": "icons/icon.png"
+    },
+    "default_popup": "browserAction/index.html",
+    "default_title": "NYC Restaurant Health Grades"
+  },
+  "page_action": {
+    "default_icon": {
+      "64": "icons/icon.png"
+    },
+    "default_popup": "pageAction/index.html",
+    "default_title": "NYC Restaurant Health Grades"
+  },
+  "options_ui": {
+    "page": "options/index.html"
+  }
+  
+}
